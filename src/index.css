@@ -11,3 +11,17 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+.nav-link {
+  color: black;
+  text-decoration: none;
+}
+
+.nav-link.active {
+  color: white;
+}
+
+.card {
+  border-radius: .3rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}

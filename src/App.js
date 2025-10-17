@@ -1,24 +1,74 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState, useEffect } from 'react';
+import { Container } from 'react-bootstrap';
+import { BrowserRouter as Router } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
+import AppNavbar from './components/AppNavbar';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Logout from './pages/Logout';
+import Register from './pages/Register';
+import Movies from './pages/Movies';
+import AddMovie from './pages/AddMovie';
+import UserProvider from './UserContext'
 
 function App() {
+
+    const [user, setUser] = useState({
+      id: null,
+      isAdmin: null
+    });
+
+    const unsetUser = () => {
+
+      localStorage.clear();
+
+    };
+
+    useEffect(() => {
+
+    fetch('https://movieapp-api-lms1.onrender.com/users/details', {
+      headers: {
+        Authorization: `Bearer ${ localStorage.getItem('token') }`
+      }
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (typeof data.user !== "undefined") {
+
+        setUser({
+          id: data.user._id,
+          isAdmin: data.user.isAdmin
+        });
+
+      } else {
+
+        setUser({
+          id: null,
+          isAdmin: null
+        });
+
+      }
+
+    })
+
+    }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <UserProvider value={{user, setUser, unsetUser}}>
+      <Router>
+        {<AppNavbar />}
+        <Container>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/register" element={<Register />}/>
+            <Route path="/login" element={<Login />} />
+            <Route path="/logout" element={<Logout />} />
+            <Route path="/movies" element={<Movies />} />
+            <Route path="/addmovie" element={<AddMovie />} />
+          </Routes>
+        </Container>
+      </Router>
+    </UserProvider>
   );
 }
 

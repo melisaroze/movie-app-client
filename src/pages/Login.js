@@ -4,9 +4,10 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { Notyf } from 'notyf'; 
 import UserContext from '../UserContext';
 
-export default function Login() {
 
 	const notyf = new Notyf();
+
+export default function Login() {
 
 	const { user, setUser } = useContext(UserContext);
 

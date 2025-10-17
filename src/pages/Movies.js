@@ -6,8 +6,10 @@ import { Notyf } from 'notyf';
 import MovieCard from '../components/MovieCard';
 import AddMovie from './AddMovie';
 
+const notyf = new Notyf();
+
 export default function Movies() {
-  const notyf = new Notyf();
+
   const { user } = useContext(UserContext);
   const navigate = useNavigate();
 

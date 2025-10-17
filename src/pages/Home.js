@@ -2,9 +2,11 @@ import { Button, Row, Col, Container } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { Notyf } from 'notyf'; 
 
+
+const notyf = new Notyf();
+
 export default function Home() {
 
-    const notyf = new Notyf();
      setTimeout(() => {
              notyf.dismissAll();
                 }, 800);

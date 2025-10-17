@@ -4,9 +4,11 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { Notyf } from 'notyf'; 
 import UserContext from '../UserContext';
 
+const notyf = new Notyf();
+
 export default function AddMovie({ onSuccess}){
 
-	const notyf = new Notyf();
+
 	
 	const navigate = useNavigate();
 
